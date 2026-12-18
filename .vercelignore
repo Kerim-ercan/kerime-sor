@@ -1,0 +1,6 @@
+tests/
+dev_server.py
+.env
+.env.*
+__pycache__/
+*.pyc
