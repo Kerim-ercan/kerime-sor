@@ -2,153 +2,295 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kerim'e Sor</title>
 <meta name="description" content="Kerim Ercan hakkında sorularını cevaplayan yapay zekâ asistanı. AI assistant that answers questions about Kerim Ercan.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23d9480f'/><text x='16' y='22' font-family='sans-serif' font-size='17' font-weight='700' fill='white' text-anchor='middle'>K</text></svg>">
+<meta name="theme-color" content="#0d1724">
+<meta property="og:title" content="Kerim'e Sor · Ask about Kerim">
+<meta property="og:description" content="Kerim Ercan'ın eğitimi, stajları ve projeleri hakkında soru sor. Ask about Kerim Ercan's education, internships and projects.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23102330'/><text x='16' y='21' font-family='monospace' font-size='13' font-weight='700' fill='%2373ebc1' text-anchor='middle'>&lt;/&gt;</text></svg>">
 <style>
   :root {
-    --bg: #f7f5f2;
-    --surface: #ffffff;
-    --text: #1d1b18;
-    --muted: #6b665e;
-    --border: #e4dfd7;
-    --accent: #d9480f;
-    --accent-text: #ffffff;
-    --user-bubble: #1d1b18;
-    --user-text: #f7f5f2;
-    --bot-bubble: #ffffff;
-    --chip: #efebe5;
-    --error: #b42318;
-    --shadow: 0 1px 2px rgba(0,0,0,.04), 0 4px 16px rgba(0,0,0,.04);
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #141311;
-      --surface: #1d1c19;
-      --text: #ece8e1;
-      --muted: #9b958b;
-      --border: #2e2c28;
-      --accent: #ff7a3d;
-      --accent-text: #141311;
-      --user-bubble: #ece8e1;
-      --user-text: #141311;
-      --bot-bubble: #1d1c19;
-      --chip: #26241f;
-      --error: #ff8a80;
-      --shadow: none;
-    }
+    --bg-1: #0d1724;
+    --bg-2: #132b38;
+    --panel: rgba(13, 22, 34, .78);
+    --card: #121d30;
+    --card-2: #102330;
+    --line: #26344d;
+    --line-soft: rgba(138, 185, 202, .14);
+    --text: #f3f8fb;
+    --text-2: #c0d5df;
+    --muted: #93b0c1;
+    --faint: #7897aa;
+    --mint: #73ebc1;
+    --mint-2: #99f1d1;
+    --blue: #80bfff;
+    --accent: linear-gradient(90deg, var(--mint), var(--blue));
+    --error: #ff8e8d;
+    --radius: 18px;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color-scheme: dark;
   }
   * { box-sizing: border-box; }
   html, body { height: 100%; }
   body {
     margin: 0;
-    background: var(--bg);
     color: var(--text);
-    font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    display: flex;
-    flex-direction: column;
+    background: linear-gradient(135deg, var(--bg-1), var(--bg-2)) fixed;
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
   }
-  .wrap { width: 100%; max-width: 720px; margin: 0 auto; padding: 0 16px; }
-  header { padding: 28px 0 12px; }
-  header .row { display: flex; align-items: center; gap: 14px; }
-  .avatar {
-    width: 48px; height: 48px; border-radius: 14px; flex: none;
-    background: var(--accent); color: var(--accent-text);
-    display: grid; place-items: center; font-weight: 700; font-size: 22px;
+  /* noktalı ızgara + devre çizgileri (profil başlığındaki desen) */
+  body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none;
+    background-image: radial-gradient(rgba(138, 185, 202, .14) 1px, transparent 1.2px);
+    background-size: 28px 28px;
   }
-  h1 { margin: 0; font-size: 22px; letter-spacing: -.01em; }
-  header p { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
-  header nav { margin-left: auto; display: flex; gap: 6px; }
-  header nav a {
-    color: var(--muted); text-decoration: none; font-size: 13px;
-    border: 1px solid var(--border); border-radius: 999px; padding: 5px 11px;
+  .circuit { position: fixed; right: -40px; top: 40px; width: 520px; opacity: .35; pointer-events: none; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
+
+  .shell {
+    position: relative;
+    max-width: 1180px; height: 100dvh; margin: 0 auto;
+    padding: clamp(16px, 3vw, 32px);
+    display: grid; grid-template-columns: minmax(300px, 380px) 1fr; gap: clamp(16px, 2.5vw, 32px);
   }
-  header nav a:hover { color: var(--text); border-color: var(--muted); }
-  main { flex: 1; overflow-y: auto; }
-  #log { display: flex; flex-direction: column; gap: 12px; padding: 12px 0 24px; }
-  .msg {
-    max-width: 85%; padding: 11px 15px; border-radius: 16px;
-    white-space: pre-wrap; word-wrap: break-word; overflow-wrap: anywhere;
+
+  /* ---------- Profil kartı ---------- */
+  .profile {
+    align-self: start; position: relative;
+    padding: 30px 28px 26px 32px;
+    border-radius: var(--radius);
+    background: var(--panel); border: 1px solid var(--line-soft);
+    backdrop-filter: blur(6px);
   }
-  .msg.user { align-self: flex-end; background: var(--user-bubble); color: var(--user-text); border-bottom-right-radius: 6px; }
-  .msg.bot { align-self: flex-start; background: var(--bot-bubble); border: 1px solid var(--border); border-bottom-left-radius: 6px; box-shadow: var(--shadow); }
-  .msg.error { align-self: flex-start; color: var(--error); font-size: 14px; padding: 4px 2px; }
-  .msg a { color: var(--accent); }
-  .typing span {
-    display: inline-block; width: 7px; height: 7px; margin-right: 4px; border-radius: 50%;
-    background: var(--muted); animation: blink 1.2s infinite both;
+  .profile::before { /* soldaki renkli şerit */
+    content: ""; position: absolute; left: 0; top: 30px; bottom: 30px; width: 4px;
+    border-radius: 0 3px 3px 0; background: linear-gradient(180deg, var(--mint), var(--blue));
   }
-  .typing span:nth-child(2) { animation-delay: .2s; }
-  .typing span:nth-child(3) { animation-delay: .4s; }
-  @keyframes blink { 0%, 80%, 100% { opacity: .25; } 40% { opacity: 1; } }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 8px; }
+  .eyebrow { margin: 0; color: var(--muted); font-size: 11px; font-weight: 650; letter-spacing: .13em; text-transform: uppercase; }
+  .name { margin: 14px 0 6px; font-size: clamp(36px, 4.2vw, 46px); font-weight: 760; letter-spacing: -.035em; line-height: 1.05; }
+  .name span { color: var(--mint); }
+  .tagline { margin: 0; color: var(--text-2); font-size: 15.5px; }
+  .status { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 18px 0 0; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 5px 12px 5px 10px; border-radius: 999px;
+    background: rgba(115, 235, 193, .1); border: 1px solid rgba(115, 235, 193, .35);
+    color: var(--mint-2); font-size: 11px; font-weight: 650; letter-spacing: .1em; text-transform: uppercase;
+  }
+  .pill i { width: 7px; height: 7px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 0 rgba(115,235,193,.6); animation: pulse 2.4s infinite; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(115,235,193,.55); } 70% { box-shadow: 0 0 0 7px rgba(115,235,193,0); } 100% { box-shadow: 0 0 0 0 rgba(115,235,193,0); } }
+  .meta { color: var(--faint); font-size: 13px; }
+  .intro { margin: 22px 0 0; padding-top: 20px; border-top: 1px solid var(--line-soft); color: var(--text-2); font-size: 14.5px; }
+  .toolkit { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .toolkit li {
+    display: flex; align-items: center; gap: 8px; min-width: 0;
+    padding: 7px 8px; border-radius: 10px; background: var(--card); border: 1px solid var(--line);
+    color: #dbe7f8; font-size: 12.5px; font-weight: 600; white-space: nowrap;
+  }
+  .toolkit b {
+    flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 7px;
+    font: 700 10.5px/1 var(--mono); color: var(--c); background: color-mix(in srgb, var(--c) 14%, transparent);
+  }
+  .toolkit span { overflow: hidden; text-overflow: ellipsis; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+  .links a {
+    display: inline-flex; align-items: center; gap: 7px; text-decoration: none;
+    padding: 7px 12px; border-radius: 10px; font-size: 13.5px; font-weight: 600;
+    color: var(--text-2); background: var(--card); border: 1px solid var(--line);
+    transition: border-color .15s, color .15s;
+  }
+  .links a:hover { color: var(--text); border-color: rgba(115, 235, 193, .5); }
+  .links svg { width: 15px; height: 15px; }
+
+  /* ---------- Sohbet paneli ---------- */
+  .chat {
+    min-height: 0; display: flex; flex-direction: column;
+    border-radius: var(--radius); background: var(--panel); border: 1px solid var(--line-soft);
+    backdrop-filter: blur(6px); overflow: hidden;
+  }
+  .chat-head {
+    display: flex; align-items: center; gap: 12px;
+    padding: 16px 18px; border-bottom: 1px solid var(--line-soft);
+  }
+  .bot-mark {
+    flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 11px;
+    background: var(--card-2); border: 1px solid rgba(115, 235, 193, .3);
+    color: #99e4d5; font: 700 14px/1 var(--mono);
+  }
+  .chat-title { min-width: 0; }
+  .chat-title h2 { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: -.01em; }
+  .chat-title p { margin: 1px 0 0; display: flex; align-items: center; gap: 6px; color: var(--faint); font: 12px/1.4 var(--mono); white-space: nowrap; }
+  .chat-title p i { flex: none; }
+  .chat-title p i { width: 6px; height: 6px; border-radius: 50%; background: var(--mint); }
+  .head-actions { margin-left: auto; display: flex; gap: 6px; }
+  .ghost {
+    display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 11px;
+    border-radius: 9px; border: 1px solid var(--line); background: var(--card);
+    color: var(--text-2); font: 600 12.5px/1 inherit; cursor: pointer;
+  }
+  .ghost:hover { color: var(--text); border-color: rgba(115, 235, 193, .45); }
+  .ghost svg { width: 14px; height: 14px; }
+  .lang b { color: var(--mint); }
+
+  .log { flex: 1; min-height: 0; overflow-y: auto; padding: 22px 18px 8px; display: flex; flex-direction: column; gap: 14px; scroll-behavior: smooth; }
+  .row { display: flex; gap: 10px; align-items: flex-end; }
+  .row.user { justify-content: flex-end; }
+  .row .bot-mark { width: 30px; height: 30px; border-radius: 9px; font-size: 11px; }
+  .msg { max-width: min(80%, 620px); padding: 11px 15px; border-radius: 16px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 15px; }
+  .row.bot .msg { background: var(--card); border: 1px solid var(--line); border-bottom-left-radius: 6px; color: #e3edf3; }
+  .row.user .msg {
+    background: linear-gradient(135deg, rgba(115, 235, 193, .16), rgba(128, 191, 255, .16));
+    border: 1px solid rgba(115, 235, 193, .32); border-bottom-right-radius: 6px; color: #eafff7;
+  }
+  .msg a { color: var(--blue); text-underline-offset: 2px; }
+  .msg strong { color: var(--text); }
+  .msg .w { animation: word .32s ease backwards; } /* backwards: yalnız bekleme sırasında gizli, sonra normal görünür */
+  @keyframes word { from { opacity: 0; filter: blur(3px); } to { opacity: 1; filter: none; } }
+  .row.error .msg { background: rgba(255, 142, 141, .08); border: 1px solid rgba(255, 142, 141, .3); color: var(--error); font-size: 14px; }
+  .typing { display: inline-flex; gap: 5px; padding: 15px 16px !important; }
+  .typing span { width: 7px; height: 7px; border-radius: 50%; background: var(--mint); animation: blink 1.2s infinite both; }
+  .typing span:nth-child(2) { animation-delay: .18s; }
+  .typing span:nth-child(3) { animation-delay: .36s; }
+  @keyframes blink { 0%, 80%, 100% { opacity: .2; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
+
+  .composer { padding: 10px 18px 16px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
   .chips[hidden] { display: none; }
   .chips button {
-    font: inherit; font-size: 14px; color: var(--text); background: var(--chip);
-    border: 1px solid var(--border); border-radius: 999px; padding: 7px 13px; cursor: pointer;
+    font: 500 13.5px/1.3 inherit; color: var(--text-2); cursor: pointer;
+    padding: 7px 12px; border-radius: 999px; background: rgba(18, 29, 48, .9); border: 1px solid var(--line);
+    transition: border-color .15s, color .15s, transform .15s;
   }
-  .chips button:hover { border-color: var(--muted); }
-  footer { padding: 10px 0 18px; background: linear-gradient(transparent, var(--bg) 30%); }
+  .chips button:hover { color: var(--text); border-color: rgba(115, 235, 193, .5); transform: translateY(-1px); }
   form {
-    display: flex; gap: 8px; align-items: flex-end;
-    background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
-    padding: 6px 6px 6px 14px; box-shadow: var(--shadow);
+    display: flex; align-items: flex-end; gap: 8px;
+    padding: 6px 6px 6px 16px; border-radius: 16px;
+    background: var(--card); border: 1px solid var(--line);
+    transition: border-color .15s, box-shadow .15s;
   }
-  form:focus-within { border-color: var(--muted); }
+  form:focus-within { border-color: rgba(115, 235, 193, .55); box-shadow: 0 0 0 3px rgba(115, 235, 193, .1); }
   textarea {
-    flex: 1; resize: none; border: 0; outline: 0; background: transparent; color: var(--text);
-    font: inherit; padding: 8px 0; max-height: 140px; min-width: 0;
+    flex: 1; min-width: 0; resize: none; border: 0; outline: 0; background: transparent;
+    color: var(--text); font: inherit; font-size: 15px; padding: 9px 0; max-height: 140px;
   }
-  form button {
-    flex: none; width: 40px; height: 40px; border: 0; border-radius: 12px; cursor: pointer;
-    background: var(--accent); color: var(--accent-text); display: grid; place-items: center;
+  textarea::placeholder { color: var(--faint); }
+  textarea:focus-visible { outline: none; } /* odak çerçevesini form kutusu gösteriyor */
+  .send {
+    flex: none; display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 11px; cursor: pointer;
+    background: var(--accent); color: #0d1724; transition: opacity .15s, transform .15s;
   }
-  form button:disabled { opacity: .4; cursor: default; }
-  .note { margin: 8px 2px 0; font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; }
-  @media (max-width: 520px) {
-    header nav { display: none; }
-    .msg { max-width: 92%; }
+  .send:hover:not(:disabled) { transform: translateY(-1px); }
+  .send:disabled { opacity: .3; cursor: default; }
+  .send svg { width: 18px; height: 18px; }
+  .note { display: flex; justify-content: space-between; gap: 12px; margin: 8px 2px 0; color: var(--faint); font-size: 12px; }
+  .note a { color: var(--muted); }
+  .count { font-family: var(--mono); flex: none; }
+
+  /* ---------- Mobil ---------- */
+  @media (max-width: 860px) {
+    .shell { display: flex; flex-direction: column; height: auto; min-height: 100dvh; padding: 16px; gap: 14px; }
+    .circuit { display: none; }
+    .profile { padding: 20px 18px 18px 22px; }
+    .profile::before { top: 20px; bottom: 20px; }
+    .name { margin-top: 8px; font-size: 32px; }
+    .tagline { font-size: 14px; }
+    .intro, .toolkit { display: none; }
+    .links { margin-top: 14px; }
+    .chat { height: calc(100dvh - 32px); min-height: 520px; }
+    .msg { max-width: 88%; }
+    .ghost .label { display: none; }
+    .chat-head { padding: 14px; gap: 10px; }
+    .chat-title p { font-size: 11px; }
+    .log { padding: 18px 14px 8px; }
+    .composer { padding: 10px 14px 14px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   }
 </style>
 </head>
 <body>
-  <header>
-    <div class="wrap row">
-      <div class="avatar" aria-hidden="true">K</div>
-      <div>
-        <h1 data-i18n="title">Kerim'e Sor</h1>
-        <p data-i18n="subtitle">Kerim Ercan hakkında merak ettiklerini sor.</p>
+  <svg class="circuit" viewBox="820 40 340 200" aria-hidden="true">
+    <defs><linearGradient id="acc" x1="0" x2="1"><stop stop-color="#73ebc1"/><stop offset="1" stop-color="#80bfff"/></linearGradient></defs>
+    <g fill="none" stroke="url(#acc)" stroke-width="1.5">
+      <path d="M890 66h70l32 32h115"/><path d="M870 140h77l31-31h152"/><path d="M915 213h48l37-37h110"/><path d="M950 66v74l50 36v37h67"/>
+      <circle cx="1107" cy="98" r="5" fill="#132b38"/><circle cx="1130" cy="109" r="5" fill="#132b38"/>
+      <circle cx="1110" cy="176" r="5" fill="#132b38"/><circle cx="1067" cy="213" r="5" fill="#132b38"/>
+      <circle cx="890" cy="66" r="4" fill="#73ebc1" stroke="none"/><circle cx="915" cy="213" r="4" fill="#80bfff" stroke="none"/>
+    </g>
+  </svg>
+
+  <div class="shell">
+    <aside class="profile">
+      <p class="eyebrow" data-i18n="eyebrow">Bilgisayar Mühendisliği · MEF Üniversitesi</p>
+      <h1 class="name">Kerim Ercan<span>.</span></h1>
+      <p class="tagline" data-i18n="tagline">Bilgisayarlı Görü · Makine Öğrenmesi · Paralel Hesaplama</p>
+      <div class="status">
+        <span class="pill"><i></i><span data-i18n="open">Staja açık</span></span>
+        <span class="meta" data-i18n="meta">2027 mezunu · İstanbul</span>
       </div>
-      <nav>
-        <a href="https://github.com/Kerim-ercan" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://www.linkedin.com/in/kerim-ercan" target="_blank" rel="noopener">LinkedIn</a>
+      <p class="intro" data-i18n="intro">Bu asistan Kerim'in eğitimi, stajları, projeleri ve becerileri hakkındaki sorularını cevaplar. Diğer konulara girmez.</p>
+      <ul class="toolkit" aria-label="Toolkit">
+        <li style="--c:#79baff"><b>Py</b><span>Python</span></li>
+        <li style="--c:#a995ff"><b>C++</b><span>C / C++</span></li>
+        <li style="--c:#73e4b4"><b>CV</b><span>OpenCV</span></li>
+        <li style="--c:#ffb76c"><b>TF</b><span>TensorFlow</span></li>
+        <li style="--c:#ff8e8d"><b>PT</b><span>PyTorch</span></li>
+        <li style="--c:#f1d482"><b>&gt;_</b><span>Linux / HPC</span></li>
+      </ul>
+      <nav class="links" aria-label="Links">
+        <a href="https://github.com/Kerim-ercan" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          GitHub
+        </a>
+        <a href="https://www.linkedin.com/in/kerim-ercan" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 1.15C0 .52.52 0 1.17 0h13.66C15.48 0 16 .52 16 1.15v13.7c0 .63-.52 1.15-1.17 1.15H1.17C.52 16 0 15.48 0 14.85V1.15zm4.94 12.24V6.17H2.54v7.22h2.4zM3.74 5.18c.84 0 1.36-.55 1.36-1.25-.02-.71-.52-1.25-1.34-1.25-.82 0-1.36.54-1.36 1.25 0 .7.52 1.25 1.33 1.25h.01zm4.91 8.21V9.36c0-.22.02-.43.08-.59.17-.43.57-.88 1.23-.88.87 0 1.22.66 1.22 1.64v3.86h2.4V9.25c0-2.22-1.19-3.25-2.77-3.25-1.28 0-1.85.7-2.17 1.2v.02h-.01l.01-.02V6.17h-2.4c.03.68 0 7.22 0 7.22h2.41z"/></svg>
+          LinkedIn
+        </a>
+        <a href="https://github.com/Kerim-ercan/kerime-sor" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 4.5 2 8l3.5 3.5M10.5 4.5 14 8l-3.5 3.5"/></svg>
+          <span data-i18n="source">Kaynak kodu</span>
+        </a>
       </nav>
-    </div>
-  </header>
+    </aside>
 
-  <main id="scroll">
-    <div class="wrap">
-      <div id="log" aria-live="polite"></div>
-    </div>
-  </main>
+    <main class="chat">
+      <header class="chat-head">
+        <div class="bot-mark" aria-hidden="true">&lt;/&gt;</div>
+        <div class="chat-title">
+          <h2 data-i18n="title">Kerim'e Sor</h2>
+          <p><i></i><span data-i18n="model">EVREN · gemma-4-31b</span></p>
+        </div>
+        <div class="head-actions">
+          <button class="ghost lang" id="lang" type="button" aria-label="Dil / Language"></button>
+          <button class="ghost" id="reset" type="button">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8a5.5 5.5 0 1 0 1.6-3.9M2.5 2.5v2.5H5"/></svg>
+            <span class="label" data-i18n="reset">Yeni sohbet</span>
+          </button>
+        </div>
+      </header>
 
-  <footer>
-    <div class="wrap">
-      <div class="chips" id="chips"></div>
-      <form id="form">
-        <textarea id="input" rows="1" maxlength="500" required></textarea>
-        <button id="send" type="submit" aria-label="Gönder">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
-        </button>
-      </form>
-      <div class="note">
-        <span data-i18n="note">Cevaplar yapay zekâ ile üretilir, yalnız Kerim hakkındaki sorular cevaplanır.</span>
-        <span id="count">0/500</span>
+      <div class="log" id="log" role="log" aria-live="polite"></div>
+
+      <div class="composer">
+        <div class="chips" id="chips"></div>
+        <form id="form">
+          <textarea id="input" rows="1" maxlength="500" required></textarea>
+          <button class="send" id="send" type="submit">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+          </button>
+        </form>
+        <div class="note">
+          <span data-i18n="note">Cevaplar yapay zekâ ile üretilir, yalnız Kerim hakkındaki sorular cevaplanır.</span>
+          <span class="count" id="count">0/500</span>
+        </div>
       </div>
-    </div>
-  </footer>
-
+    </main>
+  </div>
 <script src="app.js" defer></script>
 </body>
 </html>
