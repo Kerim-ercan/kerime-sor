@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="58" viewBox="0 0 360 58" role="img" aria-label="Kerim'e Sor — Canlı dene / Try it live">
+  <title>Kerim'e Sor — Canlı dene / Try it live</title>
+  <defs>
+    <linearGradient id="g" x1="0" x2="1">
+      <stop stop-color="#73ebc1"/>
+      <stop offset="1" stop-color="#80bfff"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="58" rx="14" fill="#0d1724"/>
+  <rect x="1" y="1" width="358" height="56" rx="13" fill="none" stroke="url(#g)" stroke-width="2"/>
+  <rect x="12" y="11" width="36" height="36" rx="9" fill="#102330" stroke="#73ebc1" stroke-opacity=".35"/>
+  <text x="30" y="34" text-anchor="middle" fill="#99e4d5" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="12" font-weight="700">&lt;/&gt;</text>
+  <g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif">
+    <text x="60" y="26" fill="#f3f8fb" font-size="16" font-weight="700">Kerim'e Sor<tspan fill="#73ebc1">.</tspan></text>
+    <text x="60" y="44" fill="#93b0c1" font-size="12" font-weight="600" letter-spacing=".6">CANLI DENE · TRY IT LIVE</text>
+  </g>
+  <rect x="300" y="11" width="48" height="36" rx="10" fill="url(#g)"/>
+  <path d="M316 29h16m-6-6 6 6-6 6" fill="none" stroke="#0d1724" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,6 +1,12 @@
 # Kerim'e Sor · Ask about Kerim
 
-**Canlı / Live:** https://kerime-sor.vercel.app
+<p align="center">
+  <a href="https://kerime-sor.vercel.app"><img src="docs/try-it.svg" alt="Kerim'e Sor — Canlı dene / Try it live" height="58"></a>
+</p>
+
+<p align="center">
+  <a href="https://kerime-sor.vercel.app"><img src="docs/screenshot.jpg" alt="Kerim'e Sor arayüzü: solda profil kartı, sağda sohbet / Interface: profile card on the left, chat on the right" width="100%"></a>
+</p>
 
 Kerim Ercan hakkındaki soruları cevaplayan küçük bir yapay zekâ sohbet botu. Cevapları Türkiye'nin milli yapay zekâ platformu **[EVREN](https://evren.ssyz.org.tr)**'in OpenAI uyumlu API'si üretir. Bot yalnız Kerim hakkındaki sorulara cevap verir. Başka konulardaki soruları kibarca reddeder.
 
